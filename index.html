@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A letter for you</title>
+<meta name="claude:search" content="A romantic surprise page with a simple login. After signing in, an animated teddy bear opens an envelope and a love letter types itself out, with floating hearts and a hug button.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;color:#6b2440;background:linear-gradient(160deg,#ffe3ec,#ffd0dd 55%,#f8c3e0);overflow-x:hidden;display:flex;align-items:center;justify-content:center;padding:20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.card{position:relative;z-index:2;width:100%;max-width:360px;background:#fffafb;border-radius:28px;box-shadow:0 18px 50px #c2457033;text-align:center}
+#login{padding:34px 28px}
+#login .heart{font-size:46px;display:inline-block;animation:beat 1.4s infinite}
+h1{font-size:24px;margin:8px 0 4px}
+#login p{font-size:15px;opacity:.75;margin-bottom:20px}
+label{display:block;text-align:left;font-size:13px;font-weight:700;margin:0 6px 6px}
+input{width:100%;font:inherit;font-size:17px;color:inherit;background:#fff;border:2px solid #f6c3d3;border-radius:16px;padding:13px 16px;margin-bottom:14px;outline:none}
+input:focus{border-color:#e4517f}
+button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:99px;padding:14px 22px;background:#e4517f;color:#fff;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.96)}
+#login button{width:100%}
+#msg{min-height:20px;font-size:14px;margin-top:12px;color:#c22d5c}
+.shake{animation:shake .45s}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+</style>
+<main id="login" class="card">
+  <span class="heart" aria-hidden="true">💌</span>
+  <h1>Something for you</h1>
+  <p>Only my favourite person can open this.</p>
+  <form id="form">
+    <label for="user">ID</label>
+    <input id="user" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+    <label for="pass">Password</label>
+    <input id="pass" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" required>
+    <button type="submit">Open my surprise</button>
+  </form>
+  <div id="msg" role="alert"></div>
+</main>
+
+<style>
+#scene{position:relative;z-index:2;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:14px}
+#bear{width:min(100%,340px,46vh);cursor:pointer;animation:arrive 1s cubic-bezier(.2,1.4,.4,1) both;overflow:visible;-webkit-tap-highlight-color:transparent}
+#bob{animation:bob 3s ease-in-out infinite}
+#bear.hug{animation:hug .7s}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+#flapFront,#flapBack{transform-origin:150px 232px;transition:transform .35s ease-in}
+#flapBack{transform:scaleY(0);transition:transform .35s .35s ease-out}
+#paper{transition:transform 1s .1s cubic-bezier(.3,1.3,.5,1)}
+.open #flapFront{transform:scaleY(0)}
+.open #flapBack{transform:scaleY(1)}
+.open.out #paper{transform:translateY(-72px)}
+#letter{padding:24px 22px;opacity:0;transform:translateY(30px) scale(.9);transition:.6s;visibility:hidden}
+#letter.show{opacity:1;transform:none;visibility:visible}
+#text{font-family:"Snell Roundhand","Bradley Hand",cursive;font-size:23px;line-height:1.45;white-space:pre-line;min-height:6em}
+#big{font-size:30px;font-weight:700;color:#e4517f;margin:10px 0;min-height:1.4em;font-family:"Snell Roundhand","Bradley Hand",cursive}
+#sign{font-size:16px;text-align:right;opacity:0;transition:.8s}
+#sign.show{opacity:1}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+#again{background:#fde3eb;color:#b8305c}
+@keyframes arrive{from{transform:translateY(60vh) rotate(-10deg)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes hug{35%{transform:scale(1.12) rotate(-5deg)}70%{transform:scale(1.08) rotate(5deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+</style>
+<section id="scene" hidden>
+  <svg id="bear" viewBox="0 0 300 340" role="button" tabindex="0" aria-label="Teddy bear opening a letter. Tap for a hug.">
+    <g id="bob">
+      <g fill="#b9794a">
+        <circle cx="82" cy="52" r="34"/><circle cx="218" cy="52" r="34"/>
+        <ellipse cx="150" cy="240" rx="88" ry="82"/>
+        <ellipse cx="82" cy="308" rx="42" ry="30"/><ellipse cx="218" cy="308" rx="42" ry="30"/>
+      </g>
+      <g fill="#f3cfa8">
+        <circle cx="82" cy="52" r="18"/><circle cx="218" cy="52" r="18"/>
+        <ellipse cx="74" cy="311" rx="22" ry="17"/><ellipse cx="226" cy="311" rx="22" ry="17"/>
+      </g>
+      <ellipse cx="150" cy="112" rx="94" ry="84" fill="#c98956"/>
+      <ellipse cx="150" cy="144" rx="44" ry="34" fill="#f6dbba"/>
+      <g fill="#3d2218">
+        <ellipse class="eye" cx="114" cy="108" rx="9" ry="11"/><ellipse class="eye" cx="186" cy="108" rx="9" ry="11"/>
+        <ellipse cx="150" cy="132" rx="15" ry="10"/>
+      </g>
+      <g fill="#fff"><circle cx="117" cy="104" r="3"/><circle cx="189" cy="104" r="3"/></g>
+      <path d="M150 140v12m-17 1q8 12 17-1q9 13 17 1" fill="none" stroke="#3d2218" stroke-width="3.5" stroke-linecap="round"/>
+      <g fill="#f4728f" opacity=".55"><ellipse cx="87" cy="138" rx="15" ry="9"/><ellipse cx="213" cy="138" rx="15" ry="9"/></g>
+      <path d="M150 204l-32-14v28zM150 204l32-14v28z" fill="#e4517f"/><circle cx="150" cy="204" r="9" fill="#c22d5c"/>
+
+      <rect x="70" y="232" width="160" height="92" rx="8" fill="#e98aa6"/>
+      <path id="flapBack" d="M70 232L150 178L230 232Z" fill="#f4a9bf"/>
+      <g id="paper">
+        <rect x="83" y="238" width="134" height="80" rx="5" fill="#fff"/>
+        <path d="M150 276c-22-13-20-28-9-28q6 0 9 7q3-7 9-7c11 0 13 15-9 28z" fill="#e4517f"/>
+      </g>
+      <path d="M70 232L150 288L230 232V316q0 8-8 8H78q-8 0-8-8Z" fill="#ffc2d3"/>
+      <path d="M72 322L150 272L228 322" fill="none" stroke="#f4a0b9" stroke-width="3"/>
+      <g id="flapFront">
+        <path d="M70 232H230L150 290Z" fill="#ffb0c6"/>
+        <circle cx="150" cy="275" r="11" fill="#c22d5c"/>
+      </g>
+      <g fill="#c98956">
+        <ellipse cx="66" cy="262" rx="24" ry="33" transform="rotate(-28 66 262)"/>
+        <ellipse cx="234" cy="262" rx="24" ry="33" transform="rotate(28 234 262)"/>
+      </g>
+    </g>
+  </svg>
+
+  <article id="letter" class="card">
+    <p id="text"></p>
+    <p id="big"></p>
+    <p id="sign">Forever yours,<br>Your man ❤️</p>
+    <div class="actions">
+      <button id="hug" type="button">Hug the teddy 🧸</button>
+      <button id="again" type="button">Read again</button>
+    </div>
+  </article>
+</section>
+
+<style>
+.float{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear forwards}
+.pop{position:fixed;z-index:3;pointer-events:none;animation:pop 1.2s ease-out forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(1.6);opacity:0}}
+</style>
+
+<script>
+const $ = id => document.getElementById(id);
+const clean = s => s.toLowerCase().replace(/\s+/g, ' ').trim();
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hearts = ['💗','💕','❤️','🌸','💖'];
+const pick = () => hearts[Math.random() * hearts.length | 0];
+let timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, calm ? 0 : ms));
+
+function add(cls, css, life) {
+  const s = document.createElement('span');
+  s.className = cls;
+  s.textContent = pick();
+  s.setAttribute('aria-hidden', 'true');
+  s.style.cssText = css;
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), life);
+}
+if (!calm) setInterval(() => {
+  if (!document.hidden) add('float', `left:${Math.random()*95}%;font-size:${14+Math.random()*22}px;animation-duration:${6+Math.random()*5}s`, 11000);
+}, 450);
+
+function burst(x, y) {
+  if (calm) return;
+  for (let i = 0; i < 24; i++) {
+    const a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 160;
+    add('pop', `left:${x}px;top:${y}px;font-size:22px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px`, 1200);
+  }
+}
+
+function type(el, str, speed, done) {
+  const chars = Array.from(str);
+  let i = 0;
+  (function step() {
+    if (calm) { el.textContent = str; return done(); }
+    el.textContent = chars.slice(0, ++i).join('');
+    if (i < chars.length) later(step, speed); else done();
+  })();
+}
+
+const message = "My love,\n\nOf all the people in this whole wide world, my heart picked you, and it would pick you again every single time.\n\nI just want you to know that...";
+
+function play() {
+  timers.forEach(clearTimeout); timers = [];
+  const bear = $('bear');
+  bear.classList.remove('open', 'out');
+  $('letter').classList.remove('show');
+  $('sign').classList.remove('show');
+  $('text').textContent = $('big').textContent = '';
+  scrollTo({ top: 0, behavior: 'smooth' });
+  later(() => bear.classList.add('open'), 1400);
+  later(() => bear.classList.add('out'), 2200);
+  later(() => {
+    $('letter').classList.add('show');
+    later(() => $('letter').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 650);
+    later(() => type($('text'), message, 40, () =>
+      later(() => type($('big'), "I love youu the most ❤️", 90, () => {
+        $('sign').classList.add('show');
+        burst(innerWidth / 2, innerHeight / 2);
+      }), 500)
+    ), 700);
+  }, 3400);
+}
+
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  if (clean($('user').value) === 'your man' && clean($('pass').value) === 'my love') {
+    document.activeElement.blur();
+    $('login').hidden = true;
+    $('scene').hidden = false;
+    play();
+  } else {
+    $('msg').textContent = "Hmm, that's not it. Try again, cutie 🥺";
+    const card = $('login');
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+  }
+});
+
+function hug() {
+  const bear = $('bear'), r = bear.getBoundingClientRect();
+  bear.style.animation = 'none'; bear.classList.remove('hug'); void bear.getBoundingClientRect();
+  bear.style.animation = ''; bear.classList.add('hug');
+  burst(r.left + r.width / 2, r.top + r.height / 2);
+}
+// keep the arrival animation from replaying once a hug ends
+$('bear').addEventListener('animationend', e => {
+  if (e.target.id === 'bear') { e.target.classList.remove('hug'); e.target.style.animation = 'none'; }
+});
+$('bear').addEventListener('click', hug);
+$('hug').addEventListener('click', () => { scrollTo({ top: 0, behavior: 'smooth' }); hug(); });
+$('again').addEventListener('click', play);
+</script>
+</body>
+</html>
